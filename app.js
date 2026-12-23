@@ -678,7 +678,7 @@ doc:[...docR(w,F).map(d=>({t:d.t,d:d.w,h:'#doc-'+d.id})),...top(LAWD,w,x=>x.k+' 
 form:top(FORMS,w,f=>f.k.replace(/\b([a-z])-/g,'$1')+' '+f.t+' '+f.c.replace(/-/g,''),4,3).map(f=>({t:f.t+(/^[A-Z]+-/.test(f.c)?', form '+f.c:''),d:'Opens the official page',h:f.u})),
 law:(q.length?q:near2(AUTH,w,F,a=>a[1],a=>a[3],5)).map(a=>({t:a[0],d:a[1],h:a[2]})),
 rul:near2(CAS,w,F,c=>c.n+' '+c.d+' '+(c.kw||''),c=>c.m.id,6).map(c=>({t:c.n,d:c.ct+'. '+c.d,h:c.u})),
-pap:top(PAPERS,w,p=>p[2],3,3).map(p=>({t:p[0]+(p[1]?', '+p[1]:''),d:p[3]+' Time: '+p[4],h:'#home',f:()=>openP(p)})),
+pap:top(PAPERS.filter(p=>p[6]!=='benefits'||/social|\bssi|ssdi|disab|denial|denied|incapacidad|seguro social|از کار افتاد|ازکارافتاد/i.test(t)),w,p=>p[2],3,3).map(p=>({t:p[0]+(p[1]?', '+p[1]:''),d:p[3]+' Time: '+p[4],h:'#home',f:()=>openP(p)})),
 cty:c.map(([k,x])=>({t:x.n,d:KS[x.k][0]+'. See the system and where to read the laws',h:'#world',f:()=>setTimeout(()=>wpick(k),600)}))}};
 let mode=LS.get('mode')==='pro'?'pro':'me';const ordG=()=>mode==='pro'?['rul','law','doc','form','pap','cty','map']:['cty','pap','map','doc','form','law','rul'];
 const hit=(g,x,p)=>{const a=E('a','rs1');a.href=x.h;if(/^https/.test(x.h)){a.target='_blank';a.rel='noopener'}if(x.f)a.addEventListener('click',x.f);a.append(...(p?[E('b',0,x.t),E('small',0,x.d)]:[E('small',0,GN[g]),E('b',0,x.t)]));return a};

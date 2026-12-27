@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Juratlas, the film</title>
+<meta property="og:title" content="Juratlas, the film"><meta property="og:description" content="Two minutes on the map for legal problems."><meta property="og:image" content="https://juratlas.com/share.jpg">
+<link rel="icon" href="/icon-192.png">
+<style>@font-face{font-family:G;src:url(/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f6f5f0;color:#131315;font:400 17px/1.5 G,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px)}
+main{width:min(1180px,100%,calc((100vh - 190px)*16/9));min-width:min(100%,300px)}video{display:block;width:100%;aspect-ratio:16/9;background:#e8e6de;border-radius:18px}
+header{display:flex;align-items:center;gap:12px;margin:0 0 18px}header img{width:38px;height:38px;border-radius:10px}h1{font-size:22px;letter-spacing:-.02em;margin:0}
+footer{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-top:18px}p{margin:0;color:#55565e}a.b{background:#ff5a1f;color:#131315;font-weight:650;text-decoration:none;padding:11px 20px;border-radius:999px}a.b:focus-visible,video:focus-visible{outline:3px solid #131315;outline-offset:3px}</style></head>
+<body><main><header><img src="/icon-192.png" alt=""><h1>Juratlas, the map for legal problems</h1></header>
+<video id="v" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Juratlas film, two minutes"></video>
+<footer><p id="m">A two-minute film with sound.</p><a class="b" href="https://juratlas.com/">Open Juratlas</a></footer></main>
+<script src="hls.js"></script><script>
+var v=document.getElementById('v'),s='film.m3u8';
+if(window.Hls&&Hls.isSupported()){var h=new Hls({maxBufferLength:40});h.loadSource(s);h.attachMedia(v);h.on(Hls.Events.ERROR,function(e,d){if(d.fatal)document.getElementById('m').textContent='The film could not load. Please refresh the page.'})}
+else if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=s;
+else document.getElementById('m').textContent='This browser cannot play the film. Please try Chrome, Safari or Edge.';
+</script></body></html>
